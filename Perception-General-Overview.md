@@ -37,5 +37,5 @@ The bucket system also has the job of remembering where the different detections
 * Even if we aren’t actively seeing a detection, we have its position in memory if we have previously detected it. 
 * Last layer of the system
 
-### [Kalman filter](http://www.cs.unc.edu/~tracker/media/pdf/SIGGRAPH2001_CoursePack_08.pdf)
+### [Kalman filtering](http://www.cs.unc.edu/~tracker/media/pdf/SIGGRAPH2001_CoursePack_08.pdf)
 * The mathematical technique used to combine the position estimates
