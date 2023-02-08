@@ -38,6 +38,9 @@ Coordinates are written in terms of $(x, y, \theta)$. We set the origin of the w
 
 Note that we do **not** directly measure `world->vehicle`, and we instead only get `odom->vehicle` from state estimation. Since we know `world->odom`, we can get `world->vehicle` by left-multiplying the `odom->vehicle` transform by the `world->odom` transform. (Try this for yourself to verify)
 
+<p align="center">
+    <img width="330" alt="Screen Shot 2023-02-07 at 6 23 45 PM" src="https://user-images.githubusercontent.com/8687283/217389574-218a66e9-23bb-429d-945d-13a8cf0cdfdf.png">
+</p>
 
 ## Example 2.1: Drift in State Estimation
 
@@ -46,7 +49,3 @@ Continuing example 1.1, let's say that state estimation has gathered significant
 We can perform "re-zeroeing" by changing the `world->odom` offset. For this example, let's say the submarine's heading has drifted by 15 degrees. This means that if the submarine reported a 0 degree heading, it is really at a 15 degree heading. We know $T_{w,o} T_{o,v} = T_{w, v}$, so $T_{w,o} = T^*_{w,v} (T_{o,v})^{-1}$, where $T^*_{w,v}$ is the desired `world->vehicle` transform.
 
 _Note_: we are writing the transformations as 3-tuples when in reality they are $3\times3$ homogenous matrices -- we are just extracting the $x, y, \theta$ from the matrix to write it in a more compact form). 
-
-<p align="center">
-    <img width="330" alt="Screen Shot 2023-02-07 at 6 23 45 PM" src="https://user-images.githubusercontent.com/8687283/217389574-218a66e9-23bb-429d-945d-13a8cf0cdfdf.png">
-</p>
