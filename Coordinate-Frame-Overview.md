@@ -43,7 +43,7 @@ Note that we do **not** directly measure `world->vehicle`, and we instead only g
 
 Continuing example 1.1, let's say that state estimation has gathered significant drift in heading, but the translational components of our pose are okay. Let's call the submarine's current pose $(x, y, \theta)_w$  We want to "re-zero" our heading by putting the submarine in a known orientation, like flat up against the wall facing true 0 degrees, and then telling the coordinate system to interpret the submarine's current orientation as a 0 degree heading, ignoring whatever heading it was previously reporting.
 
-We can perform "re-zeroeing" by changing the `world->odom` offset. For this example, let's say the submarine's heading has drifted by 15 degrees. This means that if the submarine reported a 0 degree heading, it is really at a 15 degree heading. 
+We can perform "re-zeroeing" by changing the `world->odom` offset. For this example, let's say the submarine's heading has drifted by 15 degrees. This means that if the submarine reported a 0 degree heading, it is really at a 15 degree heading. We know $T_{w,o} T_{o,v} = T_{w, v}$, so $T_{w,o} = T^*_{w,v} (T_{o,v})^{-1}$, where $T^*_{w,v}$ is the desired `world->vehicle` transform.
 
 _Note_: we are writing the transformations as 3-tuples when in reality they are $3\times3$ homogenous matrices -- we are just extracting the $x, y, \theta$ from the matrix to write it in a more compact form). 
 
