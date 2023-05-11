@@ -2,6 +2,8 @@
 
 Our AUVs are networked so that we can ssh into the computers via ethernet while testing. We have our own router setup which creates this network. You can connect directly to the computer via the router and ethernet cable (testing on land), or you can connect via the tether ethernet cable (testing in water).
 
+_Note_: If connecting an AUV with a network switch, always connect the ethernet cable to the leftmost LAN port on the router. Otherwise, use one of the right 4 ports.
+
 ### Connecting the AUV with Direct Ethernet
 To connect via direct ethernet, follow these steps:
 1. Turn on the AUV and/or networked computer
