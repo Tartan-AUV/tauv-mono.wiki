@@ -40,5 +40,3 @@ The AUVs run a Docker container with an Ubuntu 20.04 install along with other de
     1. Next, run the command: `make attach`
 
 You're now inside the Docker image and can run code. Code lives in the `/shared/` folder of the Docker OS.
-
-Edited 05/10/23 M.Reich
