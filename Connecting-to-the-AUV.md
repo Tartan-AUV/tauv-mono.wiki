@@ -31,7 +31,7 @@ Once the submarine is connected to `submariners-5g`, to `ssh` into the computer,
 
 You're now ssh'ed into the AUV computer! Note that upon connecting, you're brought into the computer's default OS, **not** the Docker container.
 
-### Running the Docker Container
+# Running the Docker Container
 The AUVs run a Docker container with an Ubuntu 20.04 install along with other dependencies like ROS. You must first run the Docker container before running any code on the vehicle.
 
 1. Navigate to `/path/to/workspaces/tauv_apps`. This is where the Dockerfile lives.
