@@ -3,12 +3,6 @@ When representing the position and orientation of a rigid body in space, we need
 
 For Kingfisher, we define an unmoving spatial or world frame as well as a robot frame and sensor frames within which positions are reported. We can represent positions and orientations with matrices and can use matrix transformations to convert between two different coordinate frames. For more information on the mathematics behind frames and transforms, see ["Configuration Space"](http://hades.mech.northwestern.edu/images/7/7f/MR.pdf) and ["Rigid-Body Motions"](http://hades.mech.northwestern.edu/images/7/7f/MR.pdf) in Modern Robotics (Lynch).
 
-Specifically, our coordinate frame tree looks like this:
-
-<p align="center">
-    <img width="400" alt="frames" src="https://user-images.githubusercontent.com/8687283/217059896-af041d34-ef12-4610-985c-f0b369d0709a.png">
-</p>
-
 ## Important Coordinate Frames
 
 ### `world` frame
