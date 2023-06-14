@@ -28,9 +28,11 @@ The `world->vehicle` transform describes, in `world` coordinates, where the subm
 # Examples
 ## Example 1.1: No Drift in State Estimation
 
-Coordinates are written in terms of $(x, y, \theta)$. We set the origin of the world frame to be the bottom left corner of the pool, $(0,0,0^{\circ})_w$. We then throw the submarine in the water and start state estimation at $(12, 0, 0^{\circ})_w$. The transform which describes the origin of the `odom` frame is written as `world->odom = (12, 0, 0)` We drive the sub around to the position $(20, 20, 45^{\circ})_w$. The transform which describes where the submarine is w.r.t `odom` is written as `odom->vehicle = (8, 20, 45)`. The transform which describes where the submarine is w.r.t `world` is written as `world->vehicle = (20, 20, 45)`.
+Coordinates are written in terms of $(x, y, \theta)$. We set the origin of the world frame to be the bottom left corner of the pool, $(0,0,0^{\circ})_w$. We then throw the submarine in the water and start state estimation at $(12, 0, 0^{\circ})_w$. The transform which describes the origin of the `odom` frame is written as `world->odom = (12, 0, 0)` We drive the sub around to the position $(20, 20, -45^{\circ})_w [^1]$. The transform which describes where the submarine is w.r.t `odom` is written as `odom->vehicle = (8, 20, -45)`. The transform which describes where the submarine is w.r.t `world` is written as `world->vehicle = (20, 20, -45)`.
 
 Note that we do **not** directly measure `world->vehicle`, and we instead only get `odom->vehicle` from state estimation. Since we know `world->odom`, we can get `world->vehicle` by left-multiplying the `odom->vehicle` transform by the `world->odom` transform. (Try this for yourself to verify)
+
+[^1]: The angle $\theta$ is negative because of the **right hand rule**. Look up how to use the RHR to determine positive and negative rotations -- its very important!!!
 
 <p align="center">
     <img width="330" alt="Screen Shot 2023-02-07 at 6 23 45 PM" src="https://user-images.githubusercontent.com/8687283/217389574-218a66e9-23bb-429d-945d-13a8cf0cdfdf.png">
