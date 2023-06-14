@@ -32,7 +32,7 @@ Coordinates are written in terms of $(x, y, \theta)$. We set the origin of the w
 
 Note that we do **not** directly measure `world->vehicle`, and we instead only get `odom->vehicle` from state estimation. Since we know `world->odom`, we can get `world->vehicle` by left-multiplying the `odom->vehicle` transform by the `world->odom` transform. (Try this for yourself to verify)
 
-[^1]: The angle $\theta$ is negative because of the **right hand rule**. Look up how to use the RHR to determine positive and negative rotations -- its very important!!!
+$[^1]$: The angle $\theta$ is negative because of the **right hand rule**. Look up how to use the RHR to determine positive and negative rotations -- its very important!!!
 
 <p align="center">
     <img width="330" alt="Screen Shot 2023-02-07 at 6 23 45 PM" src="https://user-images.githubusercontent.com/8687283/217389574-218a66e9-23bb-429d-945d-13a8cf0cdfdf.png">
