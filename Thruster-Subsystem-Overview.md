@@ -13,7 +13,7 @@ In order of highest to lowest level, when a thruster spins, the following happen
 A motion controller (whether it be a PID controller, MPC, LQR, etc.) publishes its control command in the form of a wrench, which is a 6-vector containing a 3D force and torque, and this vector is represented in the body frame.
 
 ### Step 2
-The body-frame wrench represents the desired force that the vehicle exerts on the water. This must be decomposed into individual forces that each thruster outputs. This is done by using the Thruster Allocation Matrix (TAM). For $n$ thrusters, the TAM $T$ serves as a mapping that left-multiplies a vector of individual thruster forces and outputs the total resultant wrench. In our case, $T$ has shape $(6 \times 8)$ since there are 8 thrusters and we expect a 6-vector out. 
+The body-frame wrench represents the desired force that the vehicle exerts on the water. This must be decomposed into individual forces that each thruster outputs. This is done by using the Thruster Allocation Matrix (TAM). For $n$ thrusters, the TAM $T$ serves as a mapping that left-multiplies a vector of $n$ individual thruster forces and outputs the total resultant wrench. In our case, $T$ has shape $(6 \times 8)$ since there are 8 thrusters and we expect a 6-vector out. 
 
 $$
 T = [t_1, \dots, t_n] \quad t_i =
