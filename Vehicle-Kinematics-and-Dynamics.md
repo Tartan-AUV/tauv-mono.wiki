@@ -135,4 +135,13 @@ where:
 - $g(v)$ is the gravity and buoyancy vector
 - $\tau$ is the vector of forces and torques in the body-frame
 
-The full form of these matrices can be found in Fossen chapter 7. With no assumptions about the shape or mass properties of the AUV, these matrices contain 100+ parameters. 
+The full form of these matrices can be found in Fossen chapter 7. With no assumptions about the shape or mass properties of the AUV, these matrices contain 100+ parameters. Luckily, we can make some simplifying assumptions which make finding the rigid body dynamics parameters tractable. 
+
+For example, some simplifications we often make are:
+- The vehicle has geometric symmetry about some of its axes
+- Only consider linear and quadratic damping and assume low vehicle speed (neglect off-diagonal terms)
+
+There are ways to get properties (mass, inertia, volume, center of gravity, center of buoyancy) out of the robot's CAD model. Other parameters must be tuned.
+
+### Forward and Inverse Dynamics
+The forward dynamics tell you what is the resulting acceleration when some force is applied to the body. The inverse dynamics tell you what force is required to get the body to accelerate by some amount. The dynamics as previously stated are the inverse dynamics equations, i.e. $f(\eta, v, \dot{v}) = \tau$, and the inverse dynamics are $f(\tau, \eta, v) = \dot{v}$. Both forms are useful for different things, like simulation and control. 
