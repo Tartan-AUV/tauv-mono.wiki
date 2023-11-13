@@ -2,6 +2,8 @@
 * Clone [TAUV-Vision](https://github.com/Tartan-AUV/TAUV-Vision) wherever you please (`~/Documents/TAUV-Vision` is a good option).
 
     `git clone git@github.com:Tartan-AUV/TAUV-Vision.git`
+
+    `git checkout yolact`
 * Install Label Studio 
 
     `pip3 install label-studio`
