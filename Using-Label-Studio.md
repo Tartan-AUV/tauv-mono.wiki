@@ -18,7 +18,7 @@
 * Run Label Studio: `./label_studio/label_studio.sh <path to TAUV-Datasets>`
 
 ## Label Studio Setup
-Follow the video guide. Use the following interface definition.
+Follow the [video guide](https://www.youtube.com/watch?v=qxyz4dq6aMc). Use the following interface definition.
 ```
 <View>
   <Image name="image" value="$image" zoom="true"/>
