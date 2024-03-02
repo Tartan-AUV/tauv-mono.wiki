@@ -133,25 +133,29 @@
 * `65535, 65535, 65535` for unknown
 * `round(x / 1000), round(y / 1000), round(z / 1000)` for (x, y, z) position in object frame (m)
 * Used to determine if a keypoint is visible or not.
+* Compute by converting depth image to camera position map using camera projection matrix, then convert camera position map to object pose map using cam_t_object
 
 `0000.json`:
 ```json
 {
+  "has_seg": true,     # does 0000_seg.png exist
+  "has_pose": true,    # does 0000_pose.png exist
   "camera": [
-    "f_x": 50.0,
-    "f_y": 50.0,
-    "c_x": 320.0,
-    "c_y": 160.0,
+    "f_x": 50.0,       # focal length, x
+    "f_y": 50.0,       # focal length, y
+    "c_x": 320.0,      # center, x
+    "c_y": 160.0,      # center, y
     distortion coeffs?
   ],
   "objects": [
     {
       "class_id": "torpedo_22_bootlegger",
-      "y": 0.1,
-      "x": 0.2,
-      "h": 0.3,
-      "w": 0.3,
+      "y": 0.1,        # vertical position of bbox center, normalized from [0, 1]
+      "x": 0.2,        # horizontal position of bbox center, normalized from [0, 1]
+      "h": 0.3,        # vertical size of bbox, normalized from [0, 1]
+      "w": 0.3,        # horizontal size of bbox, normalized from [0, 1]
       "cam_t_object": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                       # flattened SE3 transformation matrix from camera frame to object frame
     },
     {
       "class_id": "torpedo_22_gman",
